@@ -1,0 +1,18 @@
+{
+  "slug": "oficiord",
+  "name": "OficioRD",
+  "headline": "Encuentra profesionales.\nConecta con servicios.",
+  "subtitle": "Oficios · Servicios · República Dominicana",
+  "bg": "#173b60",
+  "accent": "#f2ca85",
+  "mark": "OR",
+  "public": ".",
+  "image": "social-card.png",
+  "pages": [
+    "index.html",
+    "de/index.html",
+    "en/index.html",
+    "fr/index.html",
+    "ht/index.html"
+  ]
+}
