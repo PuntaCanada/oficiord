@@ -95,6 +95,8 @@ try{
    assert.ok(legalWidth.scroll<=legalWidth.window+2,'legal responsive overflow '+lang+' '+JSON.stringify(legalWidth));
    assert.deepEqual(draftErrors,[],'legal Javascript errors '+lang);
    assert.equal(await page.locator('footer a[href="'+legalPath+'"]').count(),1,'footer legal navigation '+lang);
+   const top=draft.locator('.back-to-top');await top.waitFor({state:'attached'});assert.equal(await top.count(),1);await draft.emulateMedia({reducedMotion:'reduce'});await draft.evaluate(()=>{document.body.style.minHeight=(innerHeight+900)+'px';scrollTo({top:400,behavior:'instant'})});await top.waitFor({state:'visible'});await top.click();await draft.waitForFunction(()=>scrollY===0);await top.waitFor({state:'hidden'});
+   const partners=await context.newPage();await partners.goto(base+(lang==='es'?'/partners.html':'/'+lang+'/partners.html'));await partners.locator('.back-to-top').waitFor({state:'attached'});assert.equal(await partners.locator('.back-to-top').count(),1);await partners.close();
    await draft.close();checks+=3;
    await page.close();checks++;
   }

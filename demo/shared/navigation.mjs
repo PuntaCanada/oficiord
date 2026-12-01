@@ -50,3 +50,5 @@ if(root){
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  window.addEventListener('popstate',render);
 }
+
+import '/assets/back-to-top.js';
