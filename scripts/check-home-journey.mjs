@@ -36,6 +36,7 @@ try{
    const res=await page.goto(base+path,{waitUntil:'networkidle',timeout:18000});
    assert.equal(res.status(),200,path);
    await page.locator('.od-board-empty .od-board-action').waitFor({timeout:7000});
+   await page.emulateMedia({reducedMotion:'reduce'});const up=page.locator('.back-to-top');await up.waitFor({state:'attached'});await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await up.waitFor({state:'hidden'});await page.evaluate(()=>scrollTo({top:399,behavior:'instant'}));assert.equal(await up.isVisible(),false);await page.evaluate(()=>scrollTo({top:400,behavior:'instant'}));await up.waitFor({state:'visible'});assert.equal(await up.getAttribute('aria-label'),({es:'Volver arriba',en:'Back to top',de:'Nach oben',fr:'Retour en haut',ht:'Monte anlè'})[lang]);await up.click();await page.waitForFunction(()=>scrollY===0);await up.waitFor({state:'hidden'});
    assert.equal(await page.locator('.od-journey-card').count(),0,path+' no demo-first promotion');
    assert.equal(await page.locator('.od-public-start-panel').count(),1,path+' public launch available');
    assert.equal(await page.locator('.od-community-disclaimer').count(),1,path+' transparent readiness message');
