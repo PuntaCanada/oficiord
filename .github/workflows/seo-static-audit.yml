@@ -35,6 +35,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Audit artifact retention policy (advisory)
+        run: python3 .github/website-standards/check-policy.py .
       - name: Verify search indexability, sitemap and noindex safety offline
         run: python3 tests/seo-static-audit.py
       - name: Probe public Cloudflare Pages production host (diagnostic, not a deployment gate)
